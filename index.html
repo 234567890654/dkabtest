@@ -1,0 +1,1700 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DKAB 6. Sınıf – Tür Bazlı Test (1–8)</title>
+  <style>
+    body{font-family:Arial, Helvetica, sans-serif; margin:20px; line-height:1.35;}
+    .card{border:1px solid #ddd; border-radius:10px; padding:14px 16px; margin:12px 0;}
+    .qtitle{font-weight:700; margin-bottom:10px;}
+    .opts label{display:block; padding:6px 8px; border-radius:8px; cursor:pointer;}
+    .opts label:hover{background:#f6f6f6;}
+    .meta{color:#555; font-size:0.95rem; margin-top:10px; display:none;}
+    .correct{background:#e9f7ef;}
+    .wrong{background:#fdecea;}
+    .key{font-weight:700;}
+    button{padding:10px 14px; border-radius:10px; border:1px solid #111; background:#111; color:#fff; cursor:pointer;}
+    button.secondary{background:#fff; color:#111;}
+    .topbar{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:14px 0;}
+    .result{font-size:1.05rem; font-weight:700; margin:0;}
+    .small{font-size:0.9rem; color:#666;}
+    .section{margin-top:26px; padding-top:10px; border-top:2px solid #eee;}
+  </style>
+</head>
+<body>
+  <h2>DKAB 6. Sınıf – Tür Bazlı Test (1–8)</h2>
+  <div class="small">Her türün sonunda “Değerlendir”e basın. Sonuç her tür için ayrı hesaplanır. “Alt bilgi” ve doğru cevap değerlendirmeden sonra görünür.</div>
+
+  <div id="content"></div>
+
+<script>
+const data = [
+  { id:"t1", title:"1. Tür – Amaç / Hikmet", questions: [
+  {
+    "topic": "İnsanlara Rehber: Peygamber",
+    "alt": "Peygamberliğin Allah tarafından seçilme esasına dayanan ilahî bir görev olması.",
+    "q": "Peygamberlerin insanlar arasından seçilerek gönderilmesinin <u>temel amacı</u> aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "İnsanlara ilahî mesajın güvenilir bir şekilde ulaşmasını sağlamak"
+      ],
+      [
+        "B",
+        "İnsanların kendi istekleriyle doğru yolu bulmasını sağlamak"
+      ],
+      [
+        "C",
+        "Toplumda düzeni koruyacak bir otorite oluşturmak"
+      ],
+      [
+        "D",
+        "İnsanları ahlaki yönden birbirine benzetmek"
+      ]
+    ],
+    "answer": "A"
+  },
+  {
+    "topic": "Peygamberlerin İlettiği Mesaj: Vahiy",
+    "alt": "Vahyin tedricî (parça parça) indirilme gerekçesi.",
+    "q": "Vahyin peygamberlere parça parça gönderilmesinin <u>temel amacı</u> aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "Mesajın zamanla değişmesini sağlamak"
+      ],
+      [
+        "B",
+        "İnsanların vahyi daha iyi anlayıp uygulamasına imkân vermek"
+      ],
+      [
+        "C",
+        "Peygamberlerin görev süresini uzatmak"
+      ],
+      [
+        "D",
+        "Toplumsal olaylara göre yeni hükümler koymak"
+      ]
+    ],
+    "answer": "B"
+  },
+  {
+    "topic": "İlahi Kitaplar",
+    "alt": "İlahi kitapların davranışları düzenleyici ve ölçü koyucu yönü.",
+    "q": "İlahi kitapların gönderilmesindeki <u>temel amaç</u> aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "İnsanlara geçmiş toplumlar hakkında bilgi vermek"
+      ],
+      [
+        "B",
+        "İnançla ilgili kavramları tanıtmak"
+      ],
+      [
+        "C",
+        "İnsanların davranışlarına ölçü kazandırmak"
+      ],
+      [
+        "D",
+        "Kültürel değerleri gelecek nesillere aktarmak"
+      ]
+    ],
+    "answer": "C"
+  },
+  {
+    "topic": "Bir Sure Öğreniyorum: Felak Suresi",
+    "alt": "Felak Suresi’nin, insanın acizliği ve Allah’a muhtaçlığı bilincini kazandırması.",
+    "q": "Felak Suresi’nde yalnızca Allah’a sığınılmasının vurgulanmasının <u>temel amacı</u> aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "İnsanlara korkularını hatırlatmak"
+      ],
+      [
+        "B",
+        "Kötülüklerin kaynağını göstermek"
+      ],
+      [
+        "C",
+        "Dua etmenin belirli bir zamanını öğretmek"
+      ],
+      [
+        "D",
+        "İnsanın kendi gücünün yeterli olmadığını fark ettirmek"
+      ]
+    ],
+    "answer": "D"
+  },
+  {
+    "topic": "Oruç ve Kur’an Ayı Ramazan",
+    "alt": "Ramazan ayının Kur'an ayı olması",
+    "q": "Ramazan ayının Kur’an ayı olarak kabul edilmesinin <u>temel amacı</u> aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "Kur’an’ın bu ayda indirilmeye başlanması"
+      ],
+      [
+        "B",
+        "İnsanların daha çok bir araya gelmesi"
+      ],
+      [
+        "C",
+        "İbadetlerin bu ayda daha çok yapılması"
+      ],
+      [
+        "D",
+        "Oruç tutmanın bu ayda farz olması"
+      ]
+    ],
+    "answer": "A"
+  },
+  {
+    "topic": "Oruç İbadeti",
+    "alt": "Orucun manevî ve ahlaki boyutu; sadece fiziksel bir ibadet olmaması.",
+    "q": "Oruç ibadetinin yalnızca yeme ve içmeden uzak durmakla sınırlı olmamasının <u>temel amacı</u> aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "Günlük hayatı zorlaştırmak"
+      ],
+      [
+        "B",
+        "İbadetin manevi yönünü öne çıkarmak"
+      ],
+      [
+        "C",
+        "Sağlıkla ilgili faydalar sağlamak"
+      ],
+      [
+        "D",
+        "Toplumsal düzeni korumak"
+      ]
+    ],
+    "answer": "B"
+  },
+  {
+    "topic": "Orucun İnsana Kazandırdıkları",
+    "alt": "Orucun ahlaki gelişime ve davranış dönüşümüne katkısı.",
+    "q": "Orucun bencillik ve benzeri olumsuz davranışları azaltmasının <u>temel amacı</u> aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "İnsanları sosyal hayattan uzaklaştırmak"
+      ],
+      [
+        "B",
+        "Toplumsal eşitliği sağlamak"
+      ],
+      [
+        "C",
+        "Ahlaki farkındalık oluşturmak"
+      ],
+      [
+        "D",
+        "İbadet süresini artırmak"
+      ]
+    ],
+    "answer": "C"
+  },
+  {
+    "topic": "Bir Dua Öğreniyorum: İftar Duası",
+    "alt": "İftar duasının şükür bilincini zamanla ilişkilendirerek kazandırması.",
+    "q": "İftar duasının iftar vaktinde yapılmasının <u>temel amacı</u> aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "Açlığın sona erdiğini duyurmak"
+      ],
+      [
+        "B",
+        "Günün tamamlandığını göstermek"
+      ],
+      [
+        "C",
+        "Toplu ibadeti teşvik etmek"
+      ],
+      [
+        "D",
+        "Nimeti verenin Allah olduğunu o an fark ettirmek"
+      ]
+    ],
+    "answer": "D"
+  }
+] },
+  { id:"t2", title:"2. Tür – Ana Vurgu / Merkez Mesaj", questions: [
+  {
+    "topic": "İnsanlara Rehber: Peygamber",
+    "alt": "Peygamberliğin temel işlevi rehberliktir.",
+    "q": "Peygamberlerle ilgili yapılan açıklamalarda <u>asıl vurgulanan düşünce</u> aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "İnsanlara doğru yolu göstermeleri"
+      ],
+      [
+        "B",
+        "Toplumda yönetici olmaları"
+      ],
+      [
+        "C",
+        "İnsanlar arasında ayrıcalıklı olmaları"
+      ],
+      [
+        "D",
+        "Olağanüstü özellikler taşımaları"
+      ]
+    ],
+    "answer": "A"
+  },
+  {
+    "topic": "Peygamberlerin İlettiği Mesaj: Vahiy",
+    "alt": "Vahyin ilahî kaynaklı olması.",
+    "q": "Vahiy kavramı anlatılırken özellikle hangi düşünce <u>ön plana</u> çıkarılmaktadır?",
+    "options": [
+      [
+        "A",
+        "Peygamberin kişisel yorumları"
+      ],
+      [
+        "B",
+        "Mesajın ilahî kaynaktan gelmesi"
+      ],
+      [
+        "C",
+        "Toplumun ihtiyaçlarına göre şekillenmesi"
+      ],
+      [
+        "D",
+        "İnsan aklının ürünü olması"
+      ]
+    ],
+    "answer": "B"
+  },
+  {
+    "topic": "İlahi Kitaplar",
+    "alt": "İlahi kitapların rehberlik yönü.",
+    "q": "İlahi kitaplarla ilgili metinlerde özellikle hangi mesaj <u>vurgulanmaktadır?</u>",
+    "options": [
+      [
+        "A",
+        "Kültürel miras oluşturmaları"
+      ],
+      [
+        "B",
+        "Tarihsel olayları anlatmaları"
+      ],
+      [
+        "C",
+        "İnsanlara yol gösterici olmaları"
+      ],
+      [
+        "D",
+        "Toplumları birbirinden ayırmaları"
+      ]
+    ],
+    "answer": "C"
+  },
+  {
+    "topic": "Bir Sure Öğreniyorum: Felak Suresi",
+    "alt": "Allah’a sığınma bilinci.",
+    "q": "Felak Suresi’nin içeriği genel olarak değerlendirildiğinde hangi mesaj <u>ön plana</u> çıkmaktadır?",
+    "options": [
+      [
+        "A",
+        "İbadetleri artırma çağrısı"
+      ],
+      [
+        "B",
+        "Sabırlı olmanın önemi"
+      ],
+      [
+        "C",
+        "İnsanlardan uzak durma gereği"
+      ],
+      [
+        "D",
+        "Kötülüklerden Allah’a sığınma"
+      ]
+    ],
+    "answer": "D"
+  },
+  {
+    "topic": "Oruç ve Kur’an Ayı Ramazan",
+    "alt": "Ramazan–vahiy ilişkisi.",
+    "q": "Ramazan ayı anlatılırken metinlerde özellikle hangi yönün <u>vurgulandığı</u> görülür?",
+    "options": [
+      [
+        "A",
+        "Kur’an ile özel bir bağının bulunması"
+      ],
+      [
+        "B",
+        "Bayram hazırlıkları"
+      ],
+      [
+        "C",
+        "Oruç süresinin uzunluğu"
+      ],
+      [
+        "D",
+        "Toplumsal etkinliklerin artması"
+      ]
+    ],
+    "answer": "A"
+  },
+  {
+    "topic": "Oruç İbadeti",
+    "alt": "Orucun irade ve nefis terbiyesi yönü.",
+    "q": "Oruç ibadetiyle ilgili açıklamalarda asıl olarak hangi özellik <u>ön plana</u> çıkarılmaktadır?",
+    "options": [
+      [
+        "A",
+        "Günlük düzeni değiştirmesi"
+      ],
+      [
+        "B",
+        "Nefsi kontrol etmeye yardımcı olması"
+      ],
+      [
+        "C",
+        "Toplumsal eşitliği sağlaması"
+      ],
+      [
+        "D",
+        "Bedensel dayanıklılığı artırması"
+      ]
+    ],
+    "answer": "B"
+  },
+  {
+    "topic": "Orucun İnsana Kazandırdıkları",
+    "alt": "Orucun ahlaki gelişime katkısı.",
+    "q": "Orucun kazandırdıkları anlatılırken özellikle hangi alanın <u>vurgulandığı</u> görülür?",
+    "options": [
+      [
+        "A",
+        "Sosyal statü"
+      ],
+      [
+        "B",
+        "Fiziksel gelişim"
+      ],
+      [
+        "C",
+        "Ahlaki olgunlaşma"
+      ],
+      [
+        "D",
+        "Akademik başarı"
+      ]
+    ],
+    "answer": "C"
+  },
+  {
+    "topic": "Bir Dua Öğreniyorum: İftar Duası",
+    "alt": "İftar duasında şükür bilinci.",
+    "q": "İftar duasının içeriği incelendiğinde özellikle hangi mesajın <u>öne çıktığı</u> söylenebilir?",
+    "options": [
+      [
+        "A",
+        "Günün tamamlanması"
+      ],
+      [
+        "B",
+        "Açlığın sona ermesi"
+      ],
+      [
+        "C",
+        "Birlikte olmanın önemi"
+      ],
+      [
+        "D",
+        "Şükür ve Allah’a yönelme"
+      ]
+    ],
+    "answer": "D"
+  }
+] },
+  { id:"t3", title:"3. Tür – Ne Değildir? / Sınır Çizme", questions: [
+  {
+    "topic": "İnsanlara Rehber: Peygamber",
+    "alt": "Peygamberlerin beşer olmaları.",
+    "q": "Aşağıdakilerden hangisi peygamberlerin özelliklerinden biri <u>değildir?</u>",
+    "options": [
+      [
+        "A",
+        "İlahi özellikler taşımaları"
+      ],
+      [
+        "B",
+        "İnsanlar arasından seçilmeleri"
+      ],
+      [
+        "C",
+        "Vahiy almaları"
+      ],
+      [
+        "D",
+        "Günlük hayatı yaşamaları"
+      ]
+    ],
+    "answer": "A"
+  },
+  {
+    "topic": "Peygamberlerin İlettiği Mesaj: Vahiy",
+    "alt": "Vahyin insan ürünü olmadığı.",
+    "q": "Aşağıdakilerden hangisi vahiy ile ilgili <u>yanlıştır?</u>",
+    "options": [
+      [
+        "A",
+        "Allah tarafından gönderilmiştir"
+      ],
+      [
+        "B",
+        "Peygamberin kişisel düşünceleridir"
+      ],
+      [
+        "C",
+        "Melek aracılığıyla iletilmiştir"
+      ],
+      [
+        "D",
+        "İnsanlara yol gösterir"
+      ]
+    ],
+    "answer": "B"
+  },
+  {
+    "topic": "İlahi Kitaplar",
+    "alt": "İlahi kitapların rehberlik ve ölçü koyma amacı.",
+    "q": "Aşağıdakilerden hangisi ilahi kitapların özelliklerinden biri <u>değildir?</u>",
+    "options": [
+      [
+        "A",
+        "Allah tarafından gönderilmeleri"
+      ],
+      [
+        "B",
+        "İnsanlara rehberlik etmeleri"
+      ],
+      [
+        "C",
+        "Sadece tarihî bilgi vermeleri"
+      ],
+      [
+        "D",
+        "Ahlaki ilkeler içermeleri"
+      ]
+    ],
+    "answer": "C"
+  },
+  {
+    "topic": "Bir Sure Öğreniyorum: Felak Suresi",
+    "alt": "Felak Suresi’nde sayılan kötülük türleri.",
+    "q": "Felak Suresi’nde aşağıdakilerden hangisine karşı Allah’a sığınılması <u>yer almaz?</u>",
+    "options": [
+      [
+        "A",
+        "Karanlığın şerrine"
+      ],
+      [
+        "B",
+        "Haset edenin şerrine"
+      ],
+      [
+        "C",
+        "Üfleyicilerin şerrine"
+      ],
+      [
+        "D",
+        "Açlığın verdiği zorluklara"
+      ]
+    ],
+    "answer": "D"
+  },
+  {
+    "topic": "Oruç ve Kur’an Ayı Ramazan",
+    "alt": "Ramazan’a özgü olmayan uygulamaları ayırt etme.",
+    "q": "Aşağıdakilerden hangisi Ramazan ayı ile ilgili doğru <u>değildir?</u>",
+    "options": [
+      [
+        "A",
+        "Beş vakit namazın bu ayda farz kılınması"
+      ],
+      [
+        "B",
+        "Hicri takvime göre belirlenmesi"
+      ],
+      [
+        "C",
+        "Kur’an’ın indirilmeye başlandığı ay olması"
+      ],
+      [
+        "D",
+        "Oruç ibadetinin bu ayda farz olması"
+      ]
+    ],
+    "answer": "A"
+  },
+  {
+    "topic": "Oruç İbadeti",
+    "alt": "Orucun farz olma şartları.",
+    "q": "Aşağıdakilerden hangisi orucun farz olması için aranan şartlardan biri <u>değildir?</u>",
+    "options": [
+      [
+        "A",
+        "Akıllı olmak"
+      ],
+      [
+        "B",
+        "Zengin olmak"
+      ],
+      [
+        "C",
+        "Ergenlik çağına ulaşmak"
+      ],
+      [
+        "D",
+        "Sağlıklı olmak"
+      ]
+    ],
+    "answer": "B"
+  },
+  {
+    "topic": "Orucun İnsana Kazandırdıkları",
+    "alt": "Orucun olumlu ahlaki etkileri.",
+    "q": "Aşağıdakilerden hangisi orucun insana kazandırdıkları arasında <u>yer almaz?</u>",
+    "options": [
+      [
+        "A",
+        "Sabır"
+      ],
+      [
+        "B",
+        "Empati"
+      ],
+      [
+        "C",
+        "Bencilliğin artması"
+      ],
+      [
+        "D",
+        "Sorumluluk bilinci"
+      ]
+    ],
+    "answer": "C"
+  },
+  {
+    "topic": "Bir Dua Öğreniyorum: İftar Duası",
+    "alt": "İftar duasının anlam ve amacı.",
+    "q": "Aşağıdakilerden hangisi iftar duasının amaçlarından biri <u>değildir?</u>",
+    "options": [
+      [
+        "A",
+        "Allah’a şükretmek"
+      ],
+      [
+        "B",
+        "Nimeti verenin Allah olduğunu hatırlamak"
+      ],
+      [
+        "C",
+        "Dua bilincini güçlendirmek"
+      ],
+      [
+        "D",
+        "Açlığın sona erdiğini ilan etmek"
+      ]
+    ],
+    "answer": "D"
+  }
+] },
+  { id:"t4", title:"4. Tür – Durum / Günlük Hayatta Uygulama", questions: [
+  {
+    "topic": "İnsanlara Rehber: Peygamber",
+    "alt": "Peygamberlerin örnekliğinin günlük hayata rehberlik etmesi.",
+    "q": "<u>Bir kişi</u>, karşılaştığı bir problemde “Peygamber olsaydı bu durumda nasıl davranırdı?” diye düşünerek hareket ediyorsa bu tutum aşağıdakilerden hangisini gösterir?",
+    "options": [
+      [
+        "A",
+        "Peygamberlerin rehberliğinin günlük hayata taşındığını"
+      ],
+      [
+        "B",
+        "Peygamberlerin insanüstü özelliklere sahip olduğunu"
+      ],
+      [
+        "C",
+        "Peygamberlerin toplumda otorite olduğunu"
+      ],
+      [
+        "D",
+        "Peygamberlerin sadece geçmişte yaşadığını"
+      ]
+    ],
+    "answer": "A"
+  },
+  {
+    "topic": "Peygamberlerin İlettiği Mesaj: Vahiy",
+    "alt": "Vahyin ilahî ve değişmez oluşu.",
+    "q": "<u>Bir öğrenci</u>, Kur’an’daki bir emri “Bu Allah’ın mesajıdır, değiştirilmez.” diyerek uyguluyorsa bu durum vahyin hangi özelliğini gösterir?",
+    "options": [
+      [
+        "A",
+        "Toplumsal ihtiyaçlara göre değişebilmesini"
+      ],
+      [
+        "B",
+        "İlahi kaynaktan gelmesini"
+      ],
+      [
+        "C",
+        "Peygamberin düşüncelerini yansıtmasını"
+      ],
+      [
+        "D",
+        "Tarihsel bir metin olmasını"
+      ]
+    ],
+    "answer": "B"
+  },
+  {
+    "topic": "İlahi Kitaplar",
+    "alt": "İlahi kitapların davranış düzenleyici yönü.",
+    "q": "<u>Bir kişi</u>, davranışlarını ilahi kitapta yer alan ilkelere göre düzenlemeye çalışıyorsa bu durum ilahi kitapların hangi yönüyle ilgilidir?",
+    "options": [
+      [
+        "A",
+        "Tarihsel bilgi vermesi"
+      ],
+      [
+        "B",
+        "Kültürel miras oluşturması"
+      ],
+      [
+        "C",
+        "Davranışlara ölçü koyması"
+      ],
+      [
+        "D",
+        "Toplumları ayırması"
+      ]
+    ],
+    "answer": "C"
+  },
+  {
+    "topic": "Bir Sure Öğreniyorum: Felak Suresi",
+    "alt": "Felak Suresi’nin Allah’a sığınma bilinci kazandırması.",
+    "q": "Korktuğu bir durumda Felak Suresi’ni okuyarak Allah’a sığınan <u>bir kişi</u>, bu davranışıyla aşağıdakilerden hangisini göstermiş olur?",
+    "options": [
+      [
+        "A",
+        "Kötülüklerin tamamen yok olacağını"
+      ],
+      [
+        "B",
+        "Dua etmenin sadece belli zamanlarda yapılacağını"
+      ],
+      [
+        "C",
+        "Allah’tan başkasından yardım istenmeyeceğini"
+      ],
+      [
+        "D",
+        "Allah’a sığınma bilincini"
+      ]
+    ],
+    "answer": "D"
+  },
+  {
+    "topic": "Oruç ve Kur’an Ayı Ramazan",
+    "alt": "Ramazan ayının vahiy ile ilişkisi.",
+    "q": "<u>Bir aile</u>, Ramazan ayında Kur’an okumaya daha fazla zaman ayırıyorsa bu durum Ramazan ayının hangi özelliğiyle ilgilidir?",
+    "options": [
+      [
+        "A",
+        "Kur’an ile özel bir bağının bulunması"
+      ],
+      [
+        "B",
+        "Oruç süresinin uzun olması"
+      ],
+      [
+        "C",
+        "Bayram hazırlıklarının yapılması"
+      ],
+      [
+        "D",
+        "Sosyal etkinliklerin artması"
+      ]
+    ],
+    "answer": "A"
+  },
+  {
+    "topic": "Oruç İbadeti",
+    "alt": "Orucun ahlaki ve manevi boyutu.",
+    "q": "Oruçlu olduğu hâlde kötü sözlerden ve davranışlardan kaçınmaya çalışan <u>bir kişi</u>, orucun hangi yönünü uygulamış olur?",
+    "options": [
+      [
+        "A",
+        "Bedensel yönünü"
+      ],
+      [
+        "B",
+        "Manevî ve ahlaki yönünü"
+      ],
+      [
+        "C",
+        "Sağlıkla ilgili yönünü"
+      ],
+      [
+        "D",
+        "Toplumsal yönünü"
+      ]
+    ],
+    "answer": "B"
+  },
+  {
+    "topic": "Orucun İnsana Kazandırdıkları",
+    "alt": "Orucun empati geliştirme etkisi.",
+    "q": "Oruç tutan <u>bir kişinin</u>, başkalarının hâlini daha iyi anladığını söylemesi orucun hangi kazanımıyla ilgilidir?",
+    "options": [
+      [
+        "A",
+        "Sabır"
+      ],
+      [
+        "B",
+        "İrade"
+      ],
+      [
+        "C",
+        "Empati"
+      ],
+      [
+        "D",
+        "Disiplin"
+      ]
+    ],
+    "answer": "C"
+  },
+  {
+    "topic": "Bir Dua Öğreniyorum: İftar Duası",
+    "alt": "İftar duasının şükür bilinci kazandırması.",
+    "q": "İftar vaktinde dua eden <u>bir kişinin</u> “Allah’ım verdiğin nimetler için sana şükrederim.” demesi, iftar duasının hangi amacına örnektir?",
+    "options": [
+      [
+        "A",
+        "Açlığın bittiğini duyurmak"
+      ],
+      [
+        "B",
+        "Günün tamamlandığını belirtmek"
+      ],
+      [
+        "C",
+        "Toplu ibadeti sağlamak"
+      ],
+      [
+        "D",
+        "Şükür bilinci oluşturmak"
+      ]
+    ],
+    "answer": "D"
+  }
+] },
+  { id:"t5", title:"5. Tür – Çıkarım / Sonuç Çıkarma", questions: [
+  {
+    "topic": "İnsanlara Rehber: Peygamber",
+    "alt": "Peygamberliğin rehberlik ihtiyacından doğması.",
+    "q": "Peygamberlerin insanlara doğru yolu göstermek için gönderilmiş olmaları aşağıdakilerden hangisinin <u>göstergesidir?</u>",
+    "options": [
+      [
+        "A",
+        "İnsanların tek başına doğruyu bulamayacağının"
+      ],
+      [
+        "B",
+        "Peygamberlerin üstün varlıklar olduğunun"
+      ],
+      [
+        "C",
+        "Toplumların tamamen yanlış yolda olduğunun"
+      ],
+      [
+        "D",
+        "Peygamberlerin zorlayıcı yetkiye sahip olduğunun"
+      ]
+    ],
+    "answer": "A"
+  },
+  {
+    "topic": "Peygamberlerin İlettiği Mesaj: Vahiy",
+    "alt": "Vahyin ilahî kaynaklı olması.",
+    "q": "Vahyin Allah tarafından gönderildiği kabul edildiğine göre aşağıdakilerden hangisine <u>ulaşılabilir?</u>",
+    "options": [
+      [
+        "A",
+        "Vahyin zamanla değişebileceğine"
+      ],
+      [
+        "B",
+        "Vahyin insan sözü olmadığına"
+      ],
+      [
+        "C",
+        "Vahyin toplumlara göre farklılık gösterdiğine"
+      ],
+      [
+        "D",
+        "Vahyin sadece geçmişe hitap ettiğine"
+      ]
+    ],
+    "answer": "B"
+  },
+  {
+    "topic": "İlahi Kitaplar",
+    "alt": "İlahi kitapların ölçü koyucu yönü.",
+    "q": "İlahi kitaplarda doğru ve yanlışın açıkça belirtilmesi aşağıdakilerden hangisine <u>ulaşmamızı sağlar?</u>",
+    "options": [
+      [
+        "A",
+        "İnsanların kültürel yönden gelişmesine"
+      ],
+      [
+        "B",
+        "Toplumların birbirine benzemesine"
+      ],
+      [
+        "C",
+        "Davranışların belli ölçülere göre düzenlenmesine"
+      ],
+      [
+        "D",
+        "Tarih bilincinin oluşmasına"
+      ]
+    ],
+    "answer": "C"
+  },
+  {
+    "topic": "Bir Sure Öğreniyorum: Felak Suresi",
+    "alt": "İnsanın acizliğini fark etmesi.",
+    "q": "Felak Suresi’nde çeşitli kötülüklerden Allah’a sığınılması aşağıdakilerden hangisini <u>gösterir?</u>",
+    "options": [
+      [
+        "A",
+        "Kötülüklerin tamamen yok olacağını"
+      ],
+      [
+        "B",
+        "İnsanın her şeyi kontrol edebileceğini"
+      ],
+      [
+        "C",
+        "Allah’tan başkasına ihtiyaç olmadığını"
+      ],
+      [
+        "D",
+        "İnsanın Allah’a muhtaç olduğunu"
+      ]
+    ],
+    "answer": "D"
+  },
+  {
+    "topic": "Oruç ve Kur’an Ayı Ramazan",
+    "alt": "Ramazan ayının manevi öneminin vurgulanması.",
+    "q": "Ramazan ayının Kur’an ile ilişkilendirilmesi aşağıdakilerden hangisine <u>işaret eder?</u>",
+    "options": [
+      [
+        "A",
+        "Bu ayın ibadet açısından özel olduğuna"
+      ],
+      [
+        "B",
+        "Oruç süresinin uzunluğuna"
+      ],
+      [
+        "C",
+        "Bayramın bu ayda yer almasına"
+      ],
+      [
+        "D",
+        "Toplumsal etkinliklerin artmasına"
+      ]
+    ],
+    "answer": "A"
+  },
+  {
+    "topic": "Oruç İbadeti",
+    "alt": "Orucun ahlaki boyuta sahip olması.",
+    "q": "Orucun davranışları da kapsayan bir ibadet olması aşağıdakilerden hangisini <u>gösterir?</u>",
+    "options": [
+      [
+        "A",
+        "Orucun sadece bedeni ilgilendirdiğini"
+      ],
+      [
+        "B",
+        "Orucun ahlaki yönünün bulunduğunu"
+      ],
+      [
+        "C",
+        "Orucun sosyal bir gelenek olduğunu"
+      ],
+      [
+        "D",
+        "Orucun sadece Ramazan’a özgü olduğunu"
+      ]
+    ],
+    "answer": "B"
+  },
+  {
+    "topic": "Orucun İnsana Kazandırdıkları",
+    "alt": "Orucun irade ve ahlaki gelişime katkısı.",
+    "q": "Oruç tutan bir kişinin daha sabırlı ve anlayışlı hâle gelmesi aşağıdakilerden hangisinin <u>sonucudur?</u>",
+    "options": [
+      [
+        "A",
+        "Aç kalmanın"
+      ],
+      [
+        "B",
+        "Günlük düzenin değişmesinin"
+      ],
+      [
+        "C",
+        "Orucun irade eğitimi sağlamasının"
+      ],
+      [
+        "D",
+        "Toplumsal baskının"
+      ]
+    ],
+    "answer": "C"
+  },
+  {
+    "topic": "Bir Dua Öğreniyorum: İftar Duası",
+    "alt": "İftar duasının şükür bilinci kazandırması.",
+    "q": "İftar duasında nimetlerin Allah’tan geldiğinin ifade edilmesi aşağıdakilerden hangisine <u>ulaştırır?</u>",
+    "options": [
+      [
+        "A",
+        "Dua etmenin zorunlu olduğuna"
+      ],
+      [
+        "B",
+        "Açlığın sona erdiğine"
+      ],
+      [
+        "C",
+        "Toplu ibadetin önemine"
+      ],
+      [
+        "D",
+        "Şükür bilincinin oluşmasına"
+      ]
+    ],
+    "answer": "D"
+  }
+] },
+  { id:"t6", title:"6. Tür – Karşılaştırma / Ayırt Etme", questions: [
+  {
+    "topic": "İnsanlara Rehber: Peygamber",
+    "alt": "Peygamberleri diğer insanlardan ayıran vahiy alma özelliği.",
+    "q": "Peygamberlerle diğer insanlar arasındaki <u>temel fark</u> aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "Vahiy almaları"
+      ],
+      [
+        "B",
+        "Günlük hayat yaşamaları"
+      ],
+      [
+        "C",
+        "Toplum içinde yaşamaları"
+      ],
+      [
+        "D",
+        "İnsanlara örnek olmaları"
+      ]
+    ],
+    "answer": "A"
+  },
+  {
+    "topic": "Peygamberlerin İlettiği Mesaj: Vahiy",
+    "alt": "Vahyin ilahî ve değişmez olması.",
+    "q": "Aşağıdakilerden hangisi vahiy ile insan düşüncesi arasındaki <u>farkı</u> doğru şekilde ifade eder?",
+    "options": [
+      [
+        "A",
+        "Vahiy toplumlara göre şekillenir"
+      ],
+      [
+        "B",
+        "Vahiy değişmez, insan düşüncesi değişebilir"
+      ],
+      [
+        "C",
+        "İnsan düşüncesi ilahî kaynağa dayanır"
+      ],
+      [
+        "D",
+        "Vahiy sadece geçmişe hitap eder"
+      ]
+    ],
+    "answer": "B"
+  },
+  {
+    "topic": "İlahi Kitaplar",
+    "alt": "İlahi kitapların ilahî kaynaklı olması.",
+    "q": "İlahi kitaplar ile diğer kitaplar arasındaki <u>temel fark</u> aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "Daha eski olmaları"
+      ],
+      [
+        "B",
+        "Toplumları etkilemeleri"
+      ],
+      [
+        "C",
+        "Allah tarafından gönderilmeleri"
+      ],
+      [
+        "D",
+        "Ahlaki konulara değinmeleri"
+      ]
+    ],
+    "answer": "C"
+  },
+  {
+    "topic": "Bir Sure Öğreniyorum: Felak Suresi",
+    "alt": "Felak Suresi’nin dua ve sığınma bilinci kazandırması.",
+    "q": "Felak Suresi ile günlük hayatta yapılan sıradan bir istek arasındaki <u>temel fark</u> aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "İsteklerin daha kısa olması"
+      ],
+      [
+        "B",
+        "Belirli bir zamanda okunması"
+      ],
+      [
+        "C",
+        "Korku içermesi"
+      ],
+      [
+        "D",
+        "Allah’a sığınma bilinci taşıması"
+      ]
+    ],
+    "answer": "D"
+  },
+  {
+    "topic": "Oruç ve Kur’an Ayı Ramazan",
+    "alt": "Ramazan ayının vahiy ile ilişkisi.",
+    "q": "Ramazan ayını diğer aylardan <u>ayıran</u> en temel özellik aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "Kur’an ile özel bir bağının bulunması"
+      ],
+      [
+        "B",
+        "Günlerin daha kısa olması"
+      ],
+      [
+        "C",
+        "Sosyal etkinliklerin artması"
+      ],
+      [
+        "D",
+        "Bayramla sona ermesi"
+      ]
+    ],
+    "answer": "A"
+  },
+  {
+    "topic": "Oruç İbadeti",
+    "alt": "Orucun manevi ve ahlaki yönü.",
+    "q": "Oruç ibadeti ile sadece aç kalmak arasındaki <u>fark</u> aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "Oruçta belirli saatler vardır"
+      ],
+      [
+        "B",
+        "Oruç ahlaki ve manevi boyut taşır"
+      ],
+      [
+        "C",
+        "Açlık sağlıkla ilgilidir"
+      ],
+      [
+        "D",
+        "Oruç toplumsal bir gelenektir"
+      ]
+    ],
+    "answer": "B"
+  },
+  {
+    "topic": "Orucun İnsana Kazandırdıkları",
+    "alt": "Orucun ahlaki ve duygusal kazanımları.",
+    "q": "Oruç tutan biriyle tutmayan biri arasındaki <u>fark</u> aşağıdakilerden hangisiyle daha iyi açıklanır?",
+    "options": [
+      [
+        "A",
+        "Fiziksel güç"
+      ],
+      [
+        "B",
+        "Günlük düzen"
+      ],
+      [
+        "C",
+        "Empati ve sabır"
+      ],
+      [
+        "D",
+        "Sosyal çevre"
+      ]
+    ],
+    "answer": "C"
+  },
+  {
+    "topic": "Bir Dua Öğreniyorum: İftar Duası",
+    "alt": "İftar duasının Allah’a yönelik şükür bilinci oluşturması.",
+    "q": "İftar duası ile sıradan bir teşekkür ifadesi arasındaki <u>temel fark</u> aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "İftar duasının daha uzun olması"
+      ],
+      [
+        "B",
+        "Belirli bir zamanda yapılması"
+      ],
+      [
+        "C",
+        "Toplu olarak söylenmesi"
+      ],
+      [
+        "D",
+        "Şükür bilincini Allah’a yöneltmesi"
+      ]
+    ],
+    "answer": "D"
+  }
+] },
+  { id:"t7", title:"7. Tür – Neden–Sonuç / Gerekçe", questions: [
+  {
+    "topic": "İnsanlara Rehber: Peygamber",
+    "alt": "Peygamberlerin insan olmalarının gerekçesi.",
+    "q": "Peygamberlerin insanlar arasından seçilmesinin <u>temel nedeni</u> aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "İnsanların onları daha kolay anlayabilmesi"
+      ],
+      [
+        "B",
+        "Toplumda düzeni sağlamaları"
+      ],
+      [
+        "C",
+        "İnsanüstü özellikler göstermeleri"
+      ],
+      [
+        "D",
+        "İnsanları zorla doğru yola yönlendirmeleri"
+      ]
+    ],
+    "answer": "A"
+  },
+  {
+    "topic": "Peygamberlerin İlettiği Mesaj: Vahiy",
+    "alt": "Vahyin peygamber aracılığıyla gelmesinin gerekçesi.",
+    "q": "Vahyin peygamberler aracılığıyla insanlara iletilmesinin <u>nedeni</u> aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "Vahyin zamanla değişmesi"
+      ],
+      [
+        "B",
+        "İnsanların doğrudan vahiy alamaması"
+      ],
+      [
+        "C",
+        "Peygamberlerin toplumda lider olması"
+      ],
+      [
+        "D",
+        "İnsan aklının yeterli olmaması"
+      ]
+    ],
+    "answer": "B"
+  },
+  {
+    "topic": "İlahi Kitaplar",
+    "alt": "İlahi kitapların davranışları düzenleme amacı.",
+    "q": "İlahi kitaplarda emir ve yasakların yer almasının <u>temel nedeni</u> aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "İnsanların özgürlüğünü sınırlamak"
+      ],
+      [
+        "B",
+        "Toplumsal farklılıkları artırmak"
+      ],
+      [
+        "C",
+        "Davranışlara yön vermek"
+      ],
+      [
+        "D",
+        "Tarih bilinci oluşturmak"
+      ]
+    ],
+    "answer": "C"
+  },
+  {
+    "topic": "Bir Sure Öğreniyorum: Felak Suresi",
+    "alt": "İnsanın acizliğini fark etmesi ve Allah’a yönelmesi.",
+    "q": "Felak Suresi’nde çeşitli kötülüklerden Allah’a sığınılmasının <u>nedeni</u> aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "Kötülüklerin tamamen yok edileceğine inanılması"
+      ],
+      [
+        "B",
+        "Korku duygusunun artırılması"
+      ],
+      [
+        "C",
+        "Dua etmeyi alışkanlık hâline getirmek"
+      ],
+      [
+        "D",
+        "İnsanların kendi gücünün sınırlı olması"
+      ]
+    ],
+    "answer": "D"
+  },
+  {
+    "topic": "Oruç ve Kur’an Ayı Ramazan",
+    "alt": "Ramazan ayının vahiy ile ilişkisi.",
+    "q": "Ramazan ayının Kur’an ayı olarak anılmasının <u>nedeni</u> aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "Kur’an’ın bu ayda indirilmeye başlanması"
+      ],
+      [
+        "B",
+        "Oruç ibadetinin bu ayda başlaması"
+      ],
+      [
+        "C",
+        "Bayramın bu ayda kutlanması"
+      ],
+      [
+        "D",
+        "İbadet süresinin uzun olması"
+      ]
+    ],
+    "answer": "A"
+  },
+  {
+    "topic": "Oruç İbadeti",
+    "alt": "Orucun ahlaki ve manevi yönü.",
+    "q": "Oruçlu bir kişinin kötü söz ve davranışlardan kaçınmasının <u>nedeni</u> aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "Toplum baskısından çekinmesi"
+      ],
+      [
+        "B",
+        "Orucun ahlaki boyutunun bulunması"
+      ],
+      [
+        "C",
+        "Sağlığını korumak istemesi"
+      ],
+      [
+        "D",
+        "Günlük düzeninin değişmesi"
+      ]
+    ],
+    "answer": "B"
+  },
+  {
+    "topic": "Orucun İnsana Kazandırdıkları",
+    "alt": "Orucun empati kazandırma gerekçesi.",
+    "q": "Orucun empati duygusunu geliştirmesinin <u>nedeni</u> aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "İbadetin zor olması"
+      ],
+      [
+        "B",
+        "Günlük hayatın değişmesi"
+      ],
+      [
+        "C",
+        "Aç kalanların hâlinin anlaşılması"
+      ],
+      [
+        "D",
+        "Toplumsal kuralların artması"
+      ]
+    ],
+    "answer": "C"
+  },
+  {
+    "topic": "Bir Dua Öğreniyorum: İftar Duası",
+    "alt": "İftar duasının şükür bilinci oluşturma amacı.",
+    "q": "İftar duasında şükür ifadelerinin yer almasının <u>nedeni</u> aşağıdakilerden hangisidir?",
+    "options": [
+      [
+        "A",
+        "Açlığın sona erdiğini göstermek"
+      ],
+      [
+        "B",
+        "Dua etmeyi alışkanlık hâline getirmek"
+      ],
+      [
+        "C",
+        "Toplu ibadeti sağlamak"
+      ],
+      [
+        "D",
+        "Nimeti verenin Allah olduğunu hatırlatmak"
+      ]
+    ],
+    "answer": "D"
+  }
+] },
+  { id:"t8", title:"8. Tür – Yorum / Değerlendirme", questions: [
+  {
+    "topic": "İnsanlara Rehber: Peygamber",
+    "alt": "Peygamberliğin rehberlik misyonu.",
+    "q": "“Peygamberler, insanlara doğru yolu göstermek için gönderilmiştir.” <u>ifadesi</u> en doğru şekilde nasıl değerlendirilir?",
+    "options": [
+      [
+        "A",
+        "Peygamberlerin rehberlik görevini öne çıkarır"
+      ],
+      [
+        "B",
+        "Peygamberlerin yönetici olduğunu vurgular"
+      ],
+      [
+        "C",
+        "Peygamberlerin insanüstü varlıklar olduğunu ima eder"
+      ],
+      [
+        "D",
+        "Peygamberlerin sadece geçmişte kaldığını gösterir"
+      ]
+    ],
+    "answer": "A"
+  },
+  {
+    "topic": "Peygamberlerin İlettiği Mesaj: Vahiy",
+    "alt": "Vahyin ilahî kaynağı.",
+    "q": "“Vahiy, Allah’ın insanlara gönderdiği mesajdır.” <u>ifadesi</u> aşağıdakilerden hangisini vurgular?",
+    "options": [
+      [
+        "A",
+        "Vahyin toplumlara göre değiştiğini"
+      ],
+      [
+        "B",
+        "Vahyin ilahî kaynaklı olduğunu"
+      ],
+      [
+        "C",
+        "Vahyin peygamberin yorumu olduğunu"
+      ],
+      [
+        "D",
+        "Vahyin sadece geçmişe hitap ettiğini"
+      ]
+    ],
+    "answer": "B"
+  },
+  {
+    "topic": "İlahi Kitaplar",
+    "alt": "İlahi kitapların ölçü koyucu yönü.",
+    "q": "“İlahi kitaplar, insanlara doğru ve yanlışı ayırt etmeyi öğretir.” <u>ifadesinden</u> aşağıdakilerden hangisi çıkarılabilir?",
+    "options": [
+      [
+        "A",
+        "İlahi kitapların tarih kitabı olduğu"
+      ],
+      [
+        "B",
+        "İlahi kitapların kültürel miras sunduğu"
+      ],
+      [
+        "C",
+        "İlahi kitapların davranışlara ölçü koyduğu"
+      ],
+      [
+        "D",
+        "İlahi kitapların bilimsel bilgi verdiği"
+      ]
+    ],
+    "answer": "C"
+  },
+  {
+    "topic": "Bir Sure Öğreniyorum: Felak Suresi",
+    "alt": "Felak Suresi’nin sığınma bilinci kazandırması.",
+    "q": "Felak Suresi’nin okunmasının insan üzerindeki etkisi düşünüldüğünde aşağıdakilerden hangisi söylenebilir?",
+    "options": [
+      [
+        "A",
+        "Kişiyi korkularından tamamen kurtarır"
+      ],
+      [
+        "B",
+        "Kötülükleri ortadan kaldırır"
+      ],
+      [
+        "C",
+        "Sadece belirli zamanlarda okunur"
+      ],
+      [
+        "D",
+        "Kişiye Allah’a sığınma bilinci kazandırır"
+      ]
+    ],
+    "answer": "D"
+  },
+  {
+    "topic": "Oruç ve Kur’an Ayı Ramazan",
+    "alt": "Ramazan ayının vahiy ile bağı.",
+    "q": "“Ramazan ayı, Kur’an ayıdır.” <u>ifadesi</u> aşağıdakilerden hangisini en iyi şekilde açıklar?",
+    "options": [
+      [
+        "A",
+        "Ramazan’ın vahiy ile ilişkisini"
+      ],
+      [
+        "B",
+        "Bu ayda orucun daha zor tutulduğunu"
+      ],
+      [
+        "C",
+        "Bu ayda bayramın kutlandığını"
+      ],
+      [
+        "D",
+        "Ramazan’ın sosyal yönünü"
+      ]
+    ],
+    "answer": "A"
+  },
+  {
+    "topic": "Oruç İbadeti",
+    "alt": "Orucun ahlaki–manevi boyutu.",
+    "q": "“Oruç, insanın sadece bedenini değil davranışlarını da etkiler.” <u>ifadesi</u> aşağıdakilerden hangisini gösterir?",
+    "options": [
+      [
+        "A",
+        "Orucun sağlıkla ilgili yönünü"
+      ],
+      [
+        "B",
+        "Orucun ahlaki ve manevi yönünü"
+      ],
+      [
+        "C",
+        "Orucun sosyal yönünü"
+      ],
+      [
+        "D",
+        "Orucun tarihsel yönünü"
+      ]
+    ],
+    "answer": "B"
+  },
+  {
+    "topic": "Orucun İnsana Kazandırdıkları",
+    "alt": "Orucun empati kazandırması.",
+    "q": "“Oruç tutan kişi, başkalarının hâlini daha iyi anlar.” <u>ifadesi</u> en çok hangi kazanımla ilişkilidir?",
+    "options": [
+      [
+        "A",
+        "Sabır"
+      ],
+      [
+        "B",
+        "Disiplin"
+      ],
+      [
+        "C",
+        "Empati"
+      ],
+      [
+        "D",
+        "İrade"
+      ]
+    ],
+    "answer": "C"
+  },
+  {
+    "topic": "Bir Dua Öğreniyorum: İftar Duası",
+    "alt": "İftar duasının şükür bilinci oluşturması.",
+    "q": "İftar duasında yer alan şükür <u>ifadeleri</u> dikkate alındığında aşağıdakilerden hangisi söylenebilir?",
+    "options": [
+      [
+        "A",
+        "Dua, açlığın bittiğini bildirmek içindir"
+      ],
+      [
+        "B",
+        "Dua, günün tamamlandığını göstermek içindir"
+      ],
+      [
+        "C",
+        "Dua, sadece toplu hâlde yapılır"
+      ],
+      [
+        "D",
+        "Dua, nimetin Allah’tan geldiğini hatırlatır"
+      ]
+    ],
+    "answer": "D"
+  }
+] },
+];
+
+function renderAll() {
+  const root = document.getElementById("content");
+  root.innerHTML = "";
+  data.forEach(section => {
+    const wrap = document.createElement("div");
+    wrap.className = "section";
+    wrap.id = `sec_${section.id}`;
+
+    const h = document.createElement("h3");
+    h.textContent = section.title;
+    wrap.appendChild(h);
+
+    const qwrap = document.createElement("div");
+    qwrap.id = `quiz_${section.id}`;
+    wrap.appendChild(qwrap);
+
+    const bar = document.createElement("div");
+    bar.className = "topbar";
+    bar.innerHTML = `
+      <button onclick="gradeSection('${section.id}')">Değerlendir</button>
+      <button class="secondary" onclick="resetSection('${section.id}')">Sıfırla</button>
+      <p class="result" id="result_${section.id}"></p>
+    `;
+    wrap.appendChild(bar);
+
+    root.appendChild(wrap);
+
+    renderSection(section.id, section.questions);
+  });
+}
+
+function renderSection(prefix, questions) {
+  const el = document.getElementById(`quiz_${prefix}`);
+  el.innerHTML = "";
+  questions.forEach((qq, idx) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.dataset.qindex = idx;
+    card.dataset.prefix = prefix;
+
+    const title = document.createElement("div");
+    title.className = "qtitle";
+    title.innerHTML = `${idx+1}. (${qq.topic}) ${qq.q}`;
+    card.appendChild(title);
+
+    const opts = document.createElement("div");
+    opts.className = "opts";
+    qq.options.forEach(([k, text])=>{
+      const id = `${prefix}_q${idx}_${k}`;
+      const label = document.createElement("label");
+      label.innerHTML = `<input type="radio" name="${prefix}_q${idx}" id="${id}" value="${k}"> <span class="key">${k})</span> ${text}`;
+      opts.appendChild(label);
+    });
+    card.appendChild(opts);
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.id = `meta_${prefix}_${idx}`;
+    meta.innerHTML = `<div><span class="key">Doğru cevap:</span> ${qq.answer}</div>
+                      <div><span class="key">Alt bilgi:</span> ${qq.alt}</div>`;
+    card.appendChild(meta);
+
+    el.appendChild(card);
+  });
+}
+
+function getSection(prefix) {
+  return data.find(s => s.id === prefix);
+}
+
+function gradeSection(prefix) {
+  const section = getSection(prefix);
+  const questions = section.questions;
+  let score = 0;
+
+  questions.forEach((qq, idx)=>{
+    const chosen = document.querySelector(`input[name="${prefix}_q${idx}"]:checked`);
+    const card = document.querySelector(`.card[data-prefix="${prefix}"][data-qindex="${idx}"]`);
+    card.querySelectorAll("label").forEach(l=>{ l.classList.remove("correct","wrong"); });
+
+    const meta = document.getElementById(`meta_${prefix}_${idx}`);
+    meta.style.display = "block";
+
+    if(chosen && chosen.value === qq.answer) {
+      score += 1;
+      chosen.parentElement.classList.add("correct");
+    } else {
+      if(chosen) chosen.parentElement.classList.add("wrong");
+      const corr = document.querySelector(`input[name="${prefix}_q${idx}"][value="${qq.answer}"]`);
+      if(corr) corr.parentElement.classList.add("correct");
+    }
+  });
+
+  document.getElementById(`result_${prefix}`).textContent = `Sonuç: ${score} / ${questions.length}`;
+}
+
+function resetSection(prefix) {
+  const section = getSection(prefix);
+  const questions = section.questions;
+
+  questions.forEach((qq, idx)=>{
+    document.querySelectorAll(`input[name="${prefix}_q${idx}"]`).forEach(i=> i.checked = false);
+    const card = document.querySelector(`.card[data-prefix="${prefix}"][data-qindex="${idx}"]`);
+    card.querySelectorAll("label").forEach(l=>{ l.classList.remove("correct","wrong"); });
+    const meta = document.getElementById(`meta_${prefix}_${idx}`);
+    meta.style.display = "none";
+  });
+  document.getElementById(`result_${prefix}`).textContent = "";
+}
+
+renderAll();
+</script>
+</body>
+</html>
